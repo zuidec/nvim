@@ -74,6 +74,20 @@ rendermarkdown.setup({
         -- Priority to assign to scope highlight.
         scope_priority = nil,
     },
+    -- FIX (2026-11-03): nil-safe override of the default ordered_icons.
+    -- Mid-edit the tree can be stale, so the marker text isn't a number;
+    -- the default then crashes with "attempt to compare number with nil"
+    -- (settings.lua:164). Same output, but falls back to the item index.
+    -- Remove once the plugin guards against this upstream.
+    bullet = {
+        ordered_icons = function(ctx)
+            local value = vim.trim(ctx.value)
+            local index = tonumber(value:sub(1, #value - 1))
+            return ('%d.'):format(index and index > 1 and index or ctx.index)
+        end,
+    },
+    -- END FIX
+
     latex = {
         enabled = true,
         render_modes = false,
