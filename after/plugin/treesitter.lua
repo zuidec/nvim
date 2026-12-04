@@ -1,11 +1,7 @@
 local ts = require('nvim-treesitter')
 
--- A list of parser names, or "all" (the five listed parsers should always be installed)
-ts.install{
-      "vimdoc", "javascript", "markdown", "markdown_inline", "php",
-      "html", "c", "cpp", "lua", "vim", "vimdoc", "query", "latex",
-      "yaml"
-  }
+-- Parser list lives in lua/svens/ts_parsers.lua
+ts.install(require('svens.ts_parsers'))
 
 vim.api.nvim_create_autocmd('FileType', {
      callback = function()
