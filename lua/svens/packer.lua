@@ -21,7 +21,9 @@ return require('packer').startup(function(use)
     use { 'tpope/vim-fugitive'}
 
     -- Syntax highlighting
-    use { 'nvim-treesitter/nvim-treesitter', branch = 'main', run = ':TSUpdate' }
+    -- pcall: on a first install :TSUpdate doesn't exist yet when this runs
+    use { 'nvim-treesitter/nvim-treesitter', branch = 'main',
+          run = function() pcall(vim.cmd, 'TSUpdate') end }
 
     -- LSP setup
     use {'williamboman/mason.nvim'}
